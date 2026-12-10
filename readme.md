@@ -1,4 +1,4 @@
-# Vision
+<!--  --># Vision
 
 It is the 24th and you are eagerly waiting for the student loan to drop into your account like it usually does on the 25th. Somehow, the money that you thought you would be able to put into your savings account at the end of the month, is gone. ”How is this possible?”, you wonder, since ”all I ever spend money on is groceries, and I've been really good at not ordering takeout this month”.
 

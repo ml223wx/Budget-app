@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "split-ledger": "github:edvinkaradzas/split-ledger"
+  }
+}

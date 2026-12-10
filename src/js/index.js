@@ -7,6 +7,7 @@ import { ExpenseManager } from './budget-app_module/src/ExpenseManager.js'
 import { CategoryManager } from './budget-app_module/src/CategoryManager.js'
 import './budget-app_module/src/JSONExpensesHistoryConverter.js'
 import { DatabaseHandler } from './databaseHandler.js'
+import { SplitWrapper } from './SplitWrapper.js'
 
 
 /**
@@ -42,6 +43,8 @@ async function start() {
 
     const navigation = new NavigationController(document.querySelector('#tabs'), pages)
     navigation.goTo('dashboard')
+
+    const splitWrapper = new SplitWrapper('Hardcoded name')
 }
 
 start()
