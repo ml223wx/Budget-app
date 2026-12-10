@@ -12,48 +12,55 @@ export class AddExpenseView {
         return form
     }
 
-    createForm() {
+    createForm(){
         const form = document.createElement('form')
+        const subcategorySelect = document.createElement('select')
+        subcategorySelect.name = 'subcategory'
+        subcategorySelect.disabled = true
+
+        this.addElementsToForm(form, subcategorySelect)
+        return form
+    }
+
+    addElementsToForm(form, subcategorySelect) {
+        this.addInputAmountEditorToForm(form)
+        this.addDatePickerToForm(form)
+        this.addCommentEditorToForm(form)
+        this.createCategoryButtonsAndAddToForm(this.categories, form, subcategorySelect)
+        this.createNewCategoryButtonAndAddToForm(form)
+        this.addSubcategoryPickerToForm(subcategorySelect, form)
+
+        form.appendChild(subcategorySelect)
+
+        this.addSaveExpenseButton(form)
+
+        return form
+    }
+
+    addInputAmountEditorToForm (form) {
         const inputAmount = document.createElement('input')
         inputAmount.type = 'number'
         inputAmount.placeholder = 0
         inputAmount.name = 'expense'
         form.appendChild(inputAmount)
+    }
 
+    addDatePickerToForm(form){
         const inputDate = document.createElement('input')
         inputDate.type = 'date'
         inputDate.name = 'date'
         form.appendChild(inputDate)
+    }
 
-        const submitButton = document.createElement('button')
-        submitButton.type = 'submit'
-        submitButton.textContent = 'Add Expense'
-        form.appendChild(submitButton)
-
+    addCommentEditorToForm(form){
         const inputComment = document.createElement('input')
         inputComment.type = 'text'
         inputComment.placeholder = 'Add a comment'
         inputComment.name = 'comment'
         form.appendChild(inputComment)
-
-        const subcategorySelect = document.createElement('select')
-        subcategorySelect.name = 'subcategory'
-        subcategorySelect.disabled = true
-
-        const placeholder = document.createElement('option')
-        placeholder.value = ''
-        placeholder.textContent = 'Choose subcategory'
-        subcategorySelect.appendChild(placeholder)
-
-        form.appendChild(subcategorySelect)
-        
-        this.createCategoryButtons(this.categories, form, subcategorySelect)
-        this.createNewCategoryButton(form)
-
-        return form
     }
 
-    createCategoryButtons(categories, form, subcategorySelect) {
+    createCategoryButtonsAndAddToForm(categories, form, subcategorySelect) {
         categories.forEach(category => {
             const button = document.createElement('button')
             button.type = 'button'
@@ -70,6 +77,22 @@ export class AddExpenseView {
         })
     }
 
+    createNewCategoryButtonAndAddToForm(form) {
+        const button = document.createElement('button')
+        button.type = 'button'
+        button.name = 'new-category-button'
+        button.textContent = 'Add new category'
+        button.addEventListener('click', () => this.onCreateNewCategory('Test new category'))
+        form.appendChild(button)
+    }
+
+    addSubcategoryPickerToForm(subcategorySelect, form){
+        const placeholder = document.createElement('option')
+        placeholder.value = ''
+        placeholder.textContent = 'Choose subcategory'
+        subcategorySelect.appendChild(placeholder)
+    }
+
     showSubcategories(category, subcategorySelect) {
         subcategorySelect.disabled = false
         subcategorySelect.replaceChildren()
@@ -83,12 +106,10 @@ export class AddExpenseView {
         }
     }
 
-    createNewCategoryButton(form) {
-        const button = document.createElement('button')
-        button.type = 'button'
-        button.name = 'new-category-button'
-        button.textContent = 'Add new category'
-        button.addEventListener('click', () => this.onCreateNewCategory('Test new category'))
-        form.appendChild(button)
+    addSaveExpenseButton (form) {
+        const submitButton = document.createElement('button')
+        submitButton.type = 'submit'
+        submitButton.textContent = 'Save Expense'
+        form.appendChild(submitButton)
     }
  }
