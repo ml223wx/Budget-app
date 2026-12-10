@@ -6,7 +6,7 @@ export class AddNewCategoryView {
     render(onNewCategoryName) {
         const form = document.createElement('form')
         const label = document.createElement('label')
-        label.textContent = 'Add new category wohoo:'
+        label.textContent = 'Add new category:'
         const input = document.createElement('input')
         input.type = 'text'
         input.name = 'category'

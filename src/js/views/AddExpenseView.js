@@ -81,7 +81,7 @@ export class AddExpenseView {
         const button = document.createElement('button')
         button.type = 'button'
         button.name = 'new-category-button'
-        button.textContent = 'Add new category'
+        button.textContent = '... Add new category'
         button.addEventListener('click', () => this.onCreateNewCategory('Test new category'))
         form.appendChild(button)
     }
