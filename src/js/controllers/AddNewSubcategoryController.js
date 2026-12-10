@@ -9,11 +9,21 @@ export class AddNewSubcategoryController {
         this.view = new AddNewSubcategoryView()
     }
 
-    render() {
+    render(onAdd) {
+        console.log('add new sub category render()')
         const form = this.view.render(
-            this.categoryManager.categories,
-            (categoryName, subCategoryName) => this.model.saveSubCategory(categoryName, subCategoryName)
+            // this.categoryManager.categories,
+            // (categoryName, subCategoryName) => this.model.saveSubCategory(categoryName, subCategoryName)
+            (subCategoryName) => {
+            // console.log('callback här:'),
+            // console.log(subCategoryName)
+            onAdd(subCategoryName)
+            }
         )
         this.root.replaceChildren(form)
+    }
+
+    consolFunction(){
+        console.log('consolFunction called')
     }
 }
