@@ -1,6 +1,7 @@
 import { AddExpenseModel } from '../models/AddExpenseModel.js'
 import { AddExpenseView } from '../views/AddExpenseView.js'
 import { AddNewCategoryController } from './AddNewCategoryController.js'
+import { AddNewSubcategoryController } from './AddNewSubcategoryController.js'
 
 export class AddExpenseController {
     constructor(root, expenseManager, categoryManager, databaseHandler) {
@@ -25,7 +26,8 @@ export class AddExpenseController {
                 console.log('New category requested:', name)
                 const addNewCategoryController = new AddNewCategoryController(this.root, this.categoryManager, this.databaseHandler)
                 addNewCategoryController.render()
-            }
+            },
+            () => this.openAddSubcategoryForm()
         )
 
         expenseForm.addEventListener('submit', (event) => {
@@ -53,5 +55,15 @@ export class AddExpenseController {
             return new Date(data.get('date'))
         }
     }
-    
+
+    openAddSubcategoryForm() {
+        const categoryName = this.selectedCategory.name
+        const controller = new AddNewSubcategoryController(
+            this.root,
+            this.categoryManager,
+            this.databaseHandler
+        )
+
+        controller.renderForCategory(categoryName, () => this.render())
+    }
 }

@@ -26,4 +26,19 @@ export class AddNewSubcategoryController {
     consolFunction(){
         console.log('consolFunction called')
     }
+
+    renderForCategory(categoryName, onSaved) {
+        const form = this.view.render(async (subcategoryName) => {
+            try {
+                await this.model.saveSubCategory(categoryName, subcategoryName)
+                onSaved()
+            } catch (error) {
+                console.error('Could not save subcategory:', error)
+                alert(error.message)
+            }
+        })
+
+        this.root.replaceChildren(form)
+    }
+
 }

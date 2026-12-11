@@ -1,12 +1,15 @@
+const ADD_NEW_SUBCATEGORY = '__add_new_subcategory__'
+
 export class AddExpenseView { 
 
     constructor(categories) {
         this.categories = categories
     }
     
-    render(onCategorySelected, onCreateNewCategory) {
+    render(onCategorySelected, onCreateNewCategory, onCreateNewSubcategory) {
         this.onCategorySelected = onCategorySelected
         this.onCreateNewCategory = onCreateNewCategory
+        this.onCreateNewSubcategory = onCreateNewSubcategory
         const form = this.createForm()
 
         return form
@@ -18,8 +21,19 @@ export class AddExpenseView {
         subcategorySelect.name = 'subcategory'
         subcategorySelect.disabled = true
 
+        this.addEventListenerToSubcategorySelect(subcategorySelect)
+
         this.addElementsToForm(form, subcategorySelect)
         return form
+    }
+
+    addEventListenerToSubcategorySelect(subcategorySelect) {
+        subcategorySelect.addEventListener('change', () => {
+            if (subcategorySelect.value === ADD_NEW_SUBCATEGORY) {
+                subcategorySelect.value = ''
+                this.onCreateNewSubcategory()
+            }
+        })
     }
 
     addElementsToForm(form, subcategorySelect) {
@@ -33,6 +47,7 @@ export class AddExpenseView {
         form.appendChild(subcategorySelect)
 
         this.addSaveExpenseButton(form)
+        // this.addNewSubcategoryInputFieldToForm(form)
 
         return form
     }
@@ -71,7 +86,9 @@ export class AddExpenseView {
             console.log(category)
             button.addEventListener('click', () => {
                 this.onCategorySelected(category)
-                const chosenSubcategory = this.showSubcategories(category, subcategorySelect)
+                this.showSubcategories(category, subcategorySelect)
+                // const newSubcategoryInput = form.querySelector('input[name="new-subcategory"]')
+                // newSubcategoryInput.disabled = false
             })
             form.appendChild(button)
         })
@@ -104,6 +121,10 @@ export class AddExpenseView {
             option.textContent = subcategory
             subcategorySelect.appendChild(option)
         }
+        const addOption = document.createElement('option')
+        addOption.value = ADD_NEW_SUBCATEGORY
+        addOption.textContent = 'Add new subcategory'
+        subcategorySelect.appendChild(addOption)
     }
 
     addSaveExpenseButton (form) {
@@ -112,4 +133,14 @@ export class AddExpenseView {
         submitButton.textContent = 'Save Expense'
         form.appendChild(submitButton)
     }
+
+    // addNewSubcategoryInputFieldToForm(form) {
+    //     const inputSubcategory = document.createElement('input')
+    //     inputSubcategory.type = 'text'
+    //     inputSubcategory.placeholder = 'Add a new subcategory'
+    //     inputSubcategory.name = 'new-subcategory'
+    //     inputSubcategory.disabled = true
+    //     form.appendChild(inputSubcategory)
+
+    // }
  }
