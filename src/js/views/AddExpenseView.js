@@ -12,7 +12,7 @@ export class AddExpenseView {
         return form
     }
 
-    createForm(){
+    createForm() {
         const form = document.createElement('form')
         const subcategorySelect = document.createElement('select')
         subcategorySelect.name = 'subcategory'

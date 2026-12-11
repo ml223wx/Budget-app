@@ -1,6 +1,6 @@
 import { DashboardController } from './controllers/DashboardController.js'
 import { AddExpenseController } from './controllers/AddExpenseController.js'
-// import { SplitController } from './controllers/SplitController.js'
+import { SplitController } from './controllers/SplitController.js'
 import { HistoryController } from './controllers/HistoryController.js'
 import { NavigationController } from './controllers/NavigationController.js'
 import { ExpenseManager } from './budget-app_module/src/ExpenseManager.js'
@@ -37,7 +37,7 @@ async function start() {
     const pages = {
       dashboard: new DashboardController(root, expenseManager, dbHandler),
       expense: new AddExpenseController(root, expenseManager, categoryManager, dbHandler),
-      // split: new SplitController(root, expenseManager, dbHandler),
+      split: new SplitController(root, dbHandler),
       history: new HistoryController(root, expenseManager, dbHandler)
     }
 

@@ -86,6 +86,7 @@ body {
   padding: 0.75rem;
   border: 1px solid #ddd;
   background-color: #fff;
+  color: #333;
   border-radius: 4px;
   cursor: pointer;
   transition: all 0.2s ease;

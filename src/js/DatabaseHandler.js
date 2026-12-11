@@ -34,6 +34,12 @@ export class DatabaseHandler {
                         autoIncrement: true
                         })
                     }
+                if (!db.objectStoreNames.contains('splits')) {
+                    db.createObjectStore('splits', {
+                        keyPath: 'id',
+                        autoIncrement: true
+                    })
+                }
             }
             request.onsuccess = () => resolve(request.result)
             request.onerror = () => reject(request.error)
@@ -143,6 +149,35 @@ export class DatabaseHandler {
             transaction.onabort = () => {
                 db.close()
                 reject(transaction.error ?? new Error('Could not save category'))
+            }
+        })
+    }
+
+    async addSplit(split) {
+        const db = await this.openDB()
+
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction('splits', 'readwrite')
+            const request = transaction.objectStore('splits').add(split)
+            let id
+
+            request.onsuccess = () => {
+                id = request.result
+            }
+
+            transaction.oncomplete = () => {
+                db.close()
+                resolve(id)
+            }
+
+            transaction.onerror = () => {
+                db.close()
+                reject(transaction.error ?? request.error)
+            }
+
+            transaction.onabort = () => {
+                db.close()
+                reject(transaction.error ?? new Error('Could not save split'))
             }
         })
     }
